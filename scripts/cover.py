@@ -29,31 +29,34 @@ def make(spec, ep, series, title_lines, hook, items, foot_l, foot_r, out):
     f = F(W*0.028); d.text((W-M-d.textlength(ep,font=f), M), ep, font=f, fill=ORANGE)
     y = M + int(W*0.045); d.line([(M,y),(W-M,y)], fill=fg, width=3)
     # series + title
-    ty = y + 50
+    compact = spec == "horizontal"
+    ty = y + (34 if compact else 50)
     if series:
-        d.text((M,ty), series, font=F(34,False), fill=GREY); ty += 70
-    tsize = 128 if dark else 150
+        d.text((M,ty), series, font=F(34,False), fill=GREY); ty += 58 if compact else 70
+    tsize = 128 if dark else (118 if len(title_lines) > 1 else 170)
     for line in title_lines:
-        d.text((M,ty), line, font=F(tsize), fill=fg); ty += int(tsize*1.17)
-    ty += 24
-    d.rectangle([M,ty,M+180,ty+16], fill=ORANGE); ty += 60
+        d.text((M,ty), line, font=F(tsize), fill=fg); ty += int(tsize*(1.12 if compact else 1.17))
+    ty += 22 if compact else 24
+    d.rectangle([M,ty,M+180,ty+16], fill=ORANGE); ty += 38 if compact else 60
     # hook bar
     hsize = 52 if dark else 44
-    d.rectangle([M,ty,W-M,ty+hsize+44], fill=ORANGE)
-    d.text((M+28,ty+22), hook, font=F(hsize), fill=PAPER); ty += hsize+44+70
+    hook_h = hsize + (32 if compact else 44)
+    d.rectangle([M,ty,W-M,ty+hook_h], fill=ORANGE)
+    d.text((M+28,ty+(16 if compact else 22)), hook, font=F(hsize), fill=PAPER); ty += hook_h + (32 if compact else 70)
     # items grid 3 cols
     if items:
         rows = (len(items)+2)//3
         cell_w = (W-2*M-24)//3
         avail = H - M - int(W*0.04) - ty - 30
-        cell_h = min(avail//rows - 12, 260)
+        cell_h = max(72, min(avail//rows - 12, 420))
         for i,(en,zh) in enumerate(items):
             cx = M + (i%3)*(cell_w+12); cy = ty + (i//3)*(cell_h+12)
             d.rectangle([cx,cy,cx+cell_w,cy+cell_h], outline=(90,90,90) if dark else (190,190,190), width=2)
-            d.text((cx+20,cy+18), f"{i+1:02d}", font=F(30), fill=ORANGE)
-            size = 34
+            small = cell_h < 130
+            d.text((cx+20,cy+(10 if small else 18)), f"{i+1:02d}", font=F(26 if small else 30), fill=ORANGE)
+            size = 30 if small else 34
             while d.textlength(en,font=F(size)) > cell_w-36 and size > 20: size -= 2
-            d.text((cx+20,cy+58), en, font=F(size), fill=fg)
+            d.text((cx+20,cy+(42 if small else 58)), en, font=F(size), fill=fg)
             if zh and cell_h > 150:
                 d.text((cx+20,cy+cell_h-56), zh, font=F(34,False), fill=(190,190,190) if dark else GREY)
     # footer

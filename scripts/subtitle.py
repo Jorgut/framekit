@@ -13,8 +13,13 @@ if not os.path.exists(BOLD):
 def draw_capsule(img, text, font_size=52, bottom_margin=90):
     """Draw one capsule subtitle centered, floating bottom_margin px above bottom."""
     W, H = img.size
-    font = ImageFont.truetype(BOLD, font_size)
     overlay = Image.new("RGBA", (W,H), (0,0,0,0)); d = ImageDraw.Draw(overlay)
+    # auto-shrink so the capsule never exceeds the side margins (64px each)
+    while font_size > 28:
+        font = ImageFont.truetype(BOLD, font_size)
+        if d.textlength(text, font=font) + 56 <= W - 128: break
+        font_size -= 2
+    font = ImageFont.truetype(BOLD, font_size)
     tw = d.textlength(text, font=font)
     pad_x, pad_y = 28, 14
     x0 = (W - tw)/2 - pad_x; x1 = (W + tw)/2 + pad_x
