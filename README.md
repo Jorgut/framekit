@@ -3,6 +3,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/Jorgut/framekit?style=flat-square&color=FF4D00)](https://github.com/Jorgut/framekit/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/Jorgut/framekit?style=flat-square&color=0A0A0A)](https://github.com/Jorgut/framekit/commits/main)
 [![Skills](https://img.shields.io/badge/skills-7-FF4D00?style=flat-square)](skills/video-router/SKILL.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-FF4D00?style=flat-square)](LICENSE)
 [![Engines](https://img.shields.io/badge/engines-HyperFrames%20%7C%20Remotion%20%7C%20PIL-0A0A0A?style=flat-square)](skills/code-video/SKILL.md)
 
 Archintera 视频制作便携标准与技能包。任何 AI agent（Claude Code / Codex / Grok / ChatGPT 等）读本仓库即可照标准制作视频：先判轨，再按技能执行，确认门停等用户，交付前过 QA。不依赖付费剪辑工具；管线为图生视频模型 + 代码渲染（HTML / React / Pillow）+ ffmpeg。
@@ -69,3 +70,5 @@ Archintera 视频制作便携标准与技能包。任何 AI agent（Claude Code 
 本仓只放技能规矩、模板、脚本与研究结论。**未投稿作品、角色 IP、项目素材、成片文件不进本仓**，留在本地。转载/引用他人作品须署名原作者、带判断句，不裸转发。
 
 作者：JORGUTYN / INF. STUDIO · Archintera 界构实验室
+
+许可证：[MIT](LICENSE)。Framekit / Archintera 名称与标识不随许可证授权。
