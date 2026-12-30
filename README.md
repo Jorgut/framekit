@@ -6,6 +6,17 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-FF4D00?style=flat-square)](LICENSE)
 [![Engines](https://img.shields.io/badge/engines-HyperFrames%20%7C%20Remotion%20%7C%20PIL-0A0A0A?style=flat-square)](skills/code-video/SKILL.md)
 
+**Works with**
+
+![Claude Code](https://img.shields.io/badge/Claude_Code-0A0A0A?style=flat-square&logo=claude&logoColor=white)
+![Codex](https://img.shields.io/badge/Codex-0A0A0A?style=flat-square&logo=openai&logoColor=white)
+![ChatGPT](https://img.shields.io/badge/ChatGPT-0A0A0A?style=flat-square&logo=openai&logoColor=white)
+![Grok](https://img.shields.io/badge/Grok-0A0A0A?style=flat-square&logo=x&logoColor=white)
+![Cursor](https://img.shields.io/badge/Cursor-0A0A0A?style=flat-square&logo=cursor&logoColor=white)
+![Gemini CLI](https://img.shields.io/badge/Gemini_CLI-0A0A0A?style=flat-square&logo=googlegemini&logoColor=white)
+![Muse](https://img.shields.io/badge/GitHub_Copilot-0A0A0A?style=flat-square&logo=githubcopilot&logoColor=white)
+![Any agent](https://img.shields.io/badge/any_agent-FF4D00?style=flat-square)
+
 Archintera 视频制作便携标准与技能包。任何 AI agent（Claude Code / Codex / Grok / ChatGPT 等）读本仓库即可照标准制作视频：先判轨，再按技能执行，确认门停等用户，交付前过 QA。不依赖付费剪辑工具；管线为图生视频模型 + 代码渲染（HTML / React / Pillow）+ ffmpeg。
 
 ## 30 秒上手
