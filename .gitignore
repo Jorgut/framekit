@@ -1,0 +1,27 @@
+# 依赖与缓存
+node_modules/
+.npm-cache/
+.hf-cache/
+.cache/
+__pycache__/
+*.pyc
+
+# 成片与中间产物（不进公开仓）
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+renders/
+out/
+tmp/
+.tmp/
+
+# 环境与密钥
+.env
+.env.*
+*.key
+*.pem
+
+# 系统文件
+.DS_Store
