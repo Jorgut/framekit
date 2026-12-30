@@ -6,6 +6,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-FF4D00?style=flat-square)](LICENSE)
 [![Engines](https://img.shields.io/badge/engines-HyperFrames%20%7C%20Remotion%20%7C%20PIL-0A0A0A?style=flat-square)](skills/code-video/SKILL.md)
 
+[English](README.en.md)
+
 **Works with**
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-0A0A0A?style=flat-square&logo=claude&logoColor=white)
