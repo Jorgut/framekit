@@ -1,5 +1,10 @@
 # Framekit
 
+[![GitHub stars](https://img.shields.io/github/stars/Jorgut/framekit?style=flat-square&color=FF4D00)](https://github.com/Jorgut/framekit/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/Jorgut/framekit?style=flat-square&color=0A0A0A)](https://github.com/Jorgut/framekit/commits/main)
+[![Skills](https://img.shields.io/badge/skills-7-FF4D00?style=flat-square)](skills/video-router/SKILL.md)
+[![Engines](https://img.shields.io/badge/engines-HyperFrames%20%7C%20Remotion%20%7C%20PIL-0A0A0A?style=flat-square)](skills/code-video/SKILL.md)
+
 Archintera 视频制作便携标准与技能包。任何 AI agent（Claude Code / Codex / Grok / ChatGPT 等）读本仓库即可照标准制作视频：先判轨，再按技能执行，确认门停等用户，交付前过 QA。不依赖付费剪辑工具；管线为图生视频模型 + 代码渲染（HTML / React / Pillow）+ ffmpeg。
 
 ## 30 秒上手
@@ -62,12 +67,5 @@ Archintera 视频制作便携标准与技能包。任何 AI agent（Claude Code 
 ## 公开仓边界
 
 本仓只放技能规矩、模板、脚本与研究结论。**未投稿作品、角色 IP、项目素材、成片文件不进本仓**，留在本地。转载/引用他人作品须署名原作者、带判断句，不裸转发。
-
-## 项目时间线
-
-- 2026-12-11：立项，定名 Framekit，封面/胶囊字幕标准与脚本建成。
-- 2026-12-13：推送公开仓并修复横屏封面溢出、竖屏网格填充、字幕自动缩字。
-- 2026-12-15：X 首发。
-- 2026-12-30：扩建第一批 7 技能（video-router / i2v-prompts / shot-qa / code-video / voiceover / captions / cover-and-pack），补 AGENTS 总则、外部账本与深研/试用文档。
 
 作者：JORGUTYN / INF. STUDIO · Archintera 界构实验室
