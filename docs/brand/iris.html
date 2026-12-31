@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FrameKit · Iris V08</title>
+<style>
+  * { box-sizing: border-box }
+  :root {
+    --ink: #0a0a0a;
+    --paper: #fafaf7;
+    --muted: #62635f;
+    --edge: #d7d8d3;
+    --hover: #ededeb;
+    --orange: #ff4d00;
+    --focus: #bd3d06;
+    color-scheme: light;
+  }
+  :root.dark {
+    --ink: #fafaf7;
+    --paper: #0a0a0a;
+    --muted: #adaea8;
+    --edge: #383936;
+    --hover: #242422;
+    --focus: #ff804d;
+    color-scheme: dark;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 14px/1.5 system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    width: min(100%, 1024px);
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: auto;
+    padding: clamp(16px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+  header, footer { display: flex; align-items: center; gap: 8px }
+  header { border-bottom: 1px solid var(--edge); padding-bottom: 13px }
+  header strong { font-size: 19px; letter-spacing: -.04em }
+  .meta, output { color: var(--muted); font: 12px/1.4 ui-monospace, monospace }
+  .meta { letter-spacing: .07em; padding-left: 8px }
+  button, input { color: inherit; cursor: pointer; margin: 0 }
+  button {
+    background: none;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    padding: 0;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font: 600 13px system-ui, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  header button { margin-left: auto }
+  button svg { width: 21px; height: 21px }
+  @media (hover: hover) { button:hover { background: var(--hover) } }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px }
+  section { align-self: center; padding-block: clamp(12px, 5vh, 56px) }
+  #stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    cursor: grab;
+    border-radius: 12px;
+    background: none;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  #stage:active { cursor: grabbing }
+  #stage svg { width: 100%; height: auto; pointer-events: none }
+  #hint { color: var(--muted); text-align: center; font-size: 13px; margin: 18px 0 0 }
+  footer { border-top: 1px solid var(--edge); padding-top: 14px }
+  #stateButton { color: var(--paper); background: var(--ink) }
+  output { min-width: 11ch; text-align: center }
+  input[type=range] {
+    flex: 1;
+    min-width: 40px;
+    width: 100%;
+    height: 44px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: linear-gradient(to right, var(--orange) var(--p), var(--edge) var(--p)) center / 100% 2px no-repeat;
+    margin-inline: 8px;
+  }
+  input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    border-radius: 50%;
+  }
+  input::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: var(--orange);
+    border: 0;
+    border-radius: 50%;
+  }
+  @media (max-width: 500px) {
+    footer { gap: 1px }
+    output { font-size: 11px }
+    .meta { font-size: 10px }
+    input[type=range] { margin-inline: 5px 10px }
+    #hint { font-size: 12px }
+  }
+  @media (max-height: 540px) and (orientation: landscape) {
+    main { padding-block: 8px }
+    section { padding: 0 }
+    #stage { min-height: 0 }
+    #stage svg { height: 49vh }
+    #hint { margin: 0 0 6px }
+    header, footer { padding-block: 2px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <strong>FrameKit</strong><span class="meta">A3 / IRIS V08</span>
+    <button id="theme" aria-label="Switch theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="12" cy="12" r="8.5"/>
+        <path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/>
+      </svg>
+    </button>
+  </header>
+  <section>
+    <button id="stage" aria-label="Focus and play" aria-describedby="hint">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 310" fill="currentColor" aria-hidden="true">
+  <defs>
+    <clipPath id="crop">
+      <rect id="cut" y="-70" width="397" height="140"/>
+    </clipPath>
+    <g id="ticks" stroke="currentColor" stroke-width="1.35">
+      <path transform="rotate(0)" opacity="0.6" d="M0 -145v11"/>
+      <path transform="rotate(5)" opacity="0.24" d="M0 -145v5"/>
+      <path transform="rotate(10)" opacity="0.24" d="M0 -145v5"/>
+      <path transform="rotate(15)" opacity="0.24" d="M0 -145v5"/>
+      <path transform="rotate(20)" opacity="0.24" d="M0 -145v5"/>
+      <path transform="rotate(25)" opacity="0.24" d="M0 -145v5"/>
+    </g>
+  </defs>
+  <g transform="translate(420 155)">
+    <g id="type" transform="translate(-130.25 0)">
+      <g clip-path="url(#crop)">
+        <g transform="translate(0 -33.93162) scale(.67863)" fill-rule="evenodd">
+          <g transform="translate(0 0)"><path d="M0 0H71V18H21V42H65V60H21V90L0 100Z" fill-rule="evenodd"/></g>
+          <g transform="translate(75 0)"><path d="M0 26H19V40C23 29 30 24 41 24Q45 24 47 25V44Q43 43 39 43C27 43 20 50 20 63V100H0Z" fill-rule="evenodd"/></g>
+          <g transform="translate(126 0)"><path d="M3 48C4 32 18 24 36 24C55 24 68 32 68 51V100H49V91C44 99 36 102 25 102C10 102 0 94 0 80C0 65 11 59 26 57L48 54V51C48 43 44 39 35 39C27 39 23 42 22 48Z M48 67L31 70Q20 72 20 79C20 85 24 87 31 87C41 87 48 81 48 72Z" fill-rule="evenodd"/></g>
+          <g transform="translate(205 0)"><path d="M0 26H19V36C23 28 31 24 41 24C52 24 59 29 62 37C67 28 75 24 86 24C102 24 111 34 111 51V100H91V55C91 45 87 41 79 41Q65 41 65 57V100H45V55Q45 41 33 41C25 41 20 47 20 57V100H0Z" fill-rule="evenodd"/></g>
+          <g transform="translate(326 0)"><path d="M73 68H20C21 80 27 86 38 86C45 86 50 84 53 78H72C69 92 56 102 37 102Q20 102 10 91C3 84 0 75 0 63Q0 45 10 35Q20 24 37 24C60 24 74 40 73 64Z M20 55H53C52 45 46 39 37 39C28 39 22 45 20 55Z" fill-rule="evenodd"/></g>
+          <g transform="translate(409 0)"><path d="M0 0H21V45L62 0H88L49 43L90 100H64L34 58L21 72V100H0Z" fill-rule="evenodd"/></g>
+          <g transform="translate(506 0)"><path d="M0 24H20V100H0Z" fill-rule="evenodd"/><path d="M0 1L20 -9V8L0 18Z" /></g>
+          <g transform="translate(535 0)"><path d="M0 26H12V10L32 0V26H50V42H32V75Q32 84 41 84H50V100Q46 101 39 101C21 101 12 94 12 77V42H0Z" fill-rule="evenodd"/></g>
+        </g>
+      </g>
+      <rect id="head" x="0" y="-44" width="3.3" height="88" rx="1.6" fill="#ff4d00" opacity="0"/>
+    </g>
+    <g id="dial" opacity="0" fill="none">
+        <use xlink:href="#ticks" transform="rotate(0)"/>
+        <use xlink:href="#ticks" transform="rotate(30)"/>
+        <use xlink:href="#ticks" transform="rotate(60)"/>
+        <use xlink:href="#ticks" transform="rotate(90)"/>
+        <use xlink:href="#ticks" transform="rotate(120)"/>
+        <use xlink:href="#ticks" transform="rotate(150)"/>
+        <use xlink:href="#ticks" transform="rotate(180)"/>
+        <use xlink:href="#ticks" transform="rotate(210)"/>
+        <use xlink:href="#ticks" transform="rotate(240)"/>
+        <use xlink:href="#ticks" transform="rotate(270)"/>
+        <use xlink:href="#ticks" transform="rotate(300)"/>
+        <use xlink:href="#ticks" transform="rotate(330)"/>
+      <path stroke="#ff4d00" stroke-width="3" d="M0 -145v19"/>
+    </g>
+    <g id="logo" transform="translate(-215 0) scale(1.035)">
+      <g id="rotor" transform="rotate(90)">
+        <g transform="rotate(0)"><g class="blade"><g transform="translate(-50 -50)"><path d="M0 38V20Q0 0 20 0H54.5L37 17.5H17.5Z" /></g></g></g>
+        <g transform="rotate(90)"><g class="blade"><g transform="translate(-50 -50)"><path d="M0 38V20Q0 0 20 0H54.5L37 17.5H17.5Z" /></g></g></g>
+        <g transform="rotate(180)"><g class="blade"><g transform="translate(-50 -50)"><path d="M0 38V20Q0 0 20 0H54.5L37 17.5H17.5Z" /></g></g></g>
+        <g transform="rotate(270)"><g class="blade"><g transform="translate(-50 -50)"><path d="M0 38V20Q0 0 20 0H54.5L37 17.5H17.5Z" /></g></g></g>
+      </g>
+      <g id="triangle"><g transform="translate(-50 -50)"><path fill="#FF4D00" d="M33.5 27.75Q33.5 24.75 36.09458 26.25605L74.40542 48.49395Q77 50 74.40542 51.50605L36.09458 73.74395Q33.5 75.25 33.5 72.25Z" /></g></g>
+    </g>
+  </g>
+</svg>
+    </button>
+    <p id="hint">Hold and drag left or right to focus. Release to play.</p>
+  </section>
+  <footer>
+    <button id="stateButton" aria-label="Play">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="state" d="M5 3L17 10L5 17Z"/></svg>
+    </button>
+    <button id="replay" aria-label="Replay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 10a8 8 0 1 1 1.2 6.2M4 4v6h6"/>
+      </svg>
+    </button>
+    <input id="seek" type="range" min="0" max="3.6" step=".001" value="3.6" aria-label="Time">
+    <output id="time" for="seek" aria-live="off">3.60 / 3.6s</output>
+    <button id="speed" aria-label="Toggle half speed" aria-pressed="false">1×</button>
+  </footer>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const root = document.documentElement;
+const zh = navigator.language.toLowerCase().startsWith('zh');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage = byId('stage');
+const seek = byId('seek');
+const duration = Number(seek.max);
+root.lang = zh ? 'zh-CN' : 'en';
+root.classList.toggle('dark', window.matchMedia('(prefers-color-scheme: dark)').matches);
+function label(id, cn, en) {
+  const el = byId(id);
+  el.title = zh ? cn : en;
+  el.setAttribute('aria-label', el.title);
+}
+label('stage', '对焦并播放', 'Focus and play');
+label('theme', '切换深浅色', 'Switch theme');
+label('replay', '从头播放', 'Replay');
+label('seek', '播放进度', 'Time');
+label('speed', '切换半速', 'Toggle half speed');
+if (zh) byId('hint').textContent = '按住标志，左右拖动对焦，松开播放。';
+
+// The same 3.6-second timeline drives the standalone demo and the README animation.
+const clamp = u => Math.max(0, Math.min(1, u));
+function ease(t, a, b) {
+  const u = clamp((t - a) / (b - a));
+  return u * u * u * (10 + u * (-15 + 6 * u));
+}
+function pose(t, drag = 0) {
+  const q = (a, b) => ease(t, a, b);
+  const travel = q(1.02, 2.35);
+  const settle = q(.68, .97) - q(.97, 1.24);
+  const x = -215 * travel;
+  const scale = 1.9 - .865 * travel;
+  const angle = 90 + (37 * drag - 98) * (1 - q(.07, 1.06)) + 1.6 * settle;
+  const gap = (.59 - .41 * drag) * (1 - q(.04, .84)) - .082 * settle;
+  return {
+    x, scale, angle, gap,
+    play: 1 - .72 * gap,
+    left: x + 50 * scale + 22 + 11 * travel,
+    width: 397 * travel,
+    needle: q(1, 1.24) - q(2.22, 2.48),
+    ring: 1 - q(0, .4)
+  };
+}
+
+let t = reduced ? duration : 0;
+let playing = !reduced;
+let speed = 1;
+let drag = 0;
+let hold = null;
+let live = pose(t);
+let request = 0;
+let last = performance.now();
+const blades = document.querySelectorAll('.blade');
+const set = (id, key, value) => byId(id).setAttribute(key, value);
+const move = (id, transform) => set(id, 'transform', transform);
+function draw(v) {
+  live = v;
+  move('logo', 'translate(' + v.x + ' 0) scale(' + v.scale + ')');
+  move('rotor', 'rotate(' + v.angle + ')');
+  for (const blade of blades) {
+    blade.setAttribute('transform', 'translate(' + 16*v.gap + ' ' + -3.7*v.gap + ')');
+  }
+  move('triangle', 'scale(' + v.play + ')');
+  move('type', 'translate(' + v.left + ' 0)');
+  set('cut', 'width', v.width);
+  move('head', 'translate(' + (v.width + 2) + ' 0) scale(1 ' + v.needle + ')');
+  set('head', 'opacity', v.needle);
+  move('dial', 'translate(' + v.x + ' 0) rotate(' + (v.angle - (hold ? hold.turn : 0)) + ')');
+  set('dial', 'opacity', v.ring);
+  seek.value = t;
+  seek.style.setProperty('--p', (100 * t / duration) + '%');
+  byId('time').textContent = t.toFixed(2) + ' / 3.6s';
+  set('state', 'd', playing ? 'M5 4H8V16H5ZM12 4H15V16H12Z' : 'M5 3L17 10L5 17Z');
+  label('stateButton', playing ? '暂停' : '播放', playing ? 'Pause' : 'Play');
+}
+function schedule() {
+  if (!request) request = requestAnimationFrame(frame);
+}
+function start() {
+  last = performance.now();
+  playing = true;
+  draw(pose(t, drag));
+  schedule();
+}
+function frame(now) {
+  request = 0;
+  const dt = Math.max(0, Math.min(1/15, (now - last) / 1000));
+  last = now;
+  if (hold) {
+    const f = reduced ? 1 : ease((now - hold.start) / 1000, 0, .43);
+    drag += (hold.goal - drag) * (reduced ? 1 : 1 - Math.exp(-dt * 21));
+    const next = pose(0, drag);
+    next.angle += hold.turn;
+    for (const key in next) {
+      const mix = key === 'ring' ? ease(f, .84, 1) : f;
+      next[key] = hold.from[key] + mix * (next[key] - hold.from[key]);
+    }
+    draw(next);
+    if (f === 1 && hold.up) {
+      hold = null;
+      start();
+    } else if (f < 1 || Math.abs(hold.goal - drag) > .0001) {
+      schedule();
+    }
+  } else if (playing) {
+    t = Math.min(duration, t + dt * speed);
+    playing = t < duration;
+    draw(pose(t, drag));
+    if (playing) schedule();
+  }
+}
+function beginFocus(id, x) {
+  if (hold) return;
+  playing = false;
+  drag = 0;
+  t = 0;
+  last = performance.now();
+  hold = { id, x, start: last, from: live, turn: 90 * Math.round((live.angle + 8) / 90), goal: 0, up: false };
+  schedule();
+}
+function release(id) {
+  if (hold && hold.id === id) {
+    hold.up = true;
+    schedule();
+  }
+}
+stage.onpointerdown = e => {
+  if (hold || e.button !== 0 || !e.isPrimary) return;
+  stage.setPointerCapture(e.pointerId);
+  beginFocus(e.pointerId, e.clientX);
+};
+stage.onpointermove = e => {
+  if (!hold || hold.up || hold.id !== e.pointerId) return;
+  hold.goal = 2 * clamp(.5 + (e.clientX - hold.x) / (stage.clientWidth * .56)) - 1;
+  schedule();
+};
+stage.onpointerup = stage.onpointercancel = stage.onlostpointercapture = e => release(e.pointerId);
+stage.onkeydown = e => {
+  if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    if (!e.repeat) beginFocus('key', 0);
+  } else if (hold && hold.id === 'key' && ['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+    e.preventDefault();
+    hold.goal = Math.max(-1, Math.min(1, hold.goal + (e.key === 'ArrowLeft' ? -.2 : .2)));
+    schedule();
+  }
+};
+stage.onkeyup = e => {
+  if (e.key === ' ' || e.key === 'Enter') {
+    e.preventDefault();
+    release('key');
+  }
+};
+stage.onblur = () => release('key');
+stage.onclick = e => {
+  if (e.detail === 0 && !hold) {
+    beginFocus('key', 0);
+    release('key');
+  }
+};
+window.addEventListener('blur', () => { if (hold) release(hold.id); });
+byId('replay').onclick = () => {
+  hold = null;
+  drag = 0;
+  t = 0;
+  start();
+};
+byId('stateButton').onclick = () => {
+  if (playing) {
+    playing = false;
+    draw(live);
+  } else if (t >= duration || hold) {
+    byId('replay').click();
+  } else {
+    start();
+  }
+};
+seek.oninput = () => {
+  hold = null;
+  playing = false;
+  t = Number(seek.value);
+  draw(pose(t, drag));
+};
+byId('speed').onclick = () => {
+  speed = speed === 1 ? .5 : 1;
+  byId('speed').textContent = speed + '×';
+  set('speed', 'aria-pressed', speed === .5);
+};
+byId('theme').onclick = () => root.classList.toggle('dark');
+draw(live);
+if (playing) schedule();
+</script>
+</body>
+</html>

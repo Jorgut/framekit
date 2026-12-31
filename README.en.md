@@ -1,12 +1,17 @@
-# Framekit
+<h1 align="center">
+  <img src="docs/brand/framekit.svg" width="640" alt="FrameKit" />
+</h1>
+
+<p align="center">
+  <a href="README.md">中文</a> ·
+  <a href="docs/brand/iris.html">Interactive Iris demo</a> (download the HTML file and open in a browser)
+</p>
 
 [![GitHub stars](https://img.shields.io/github/stars/Jorgut/framekit?style=flat-square&color=FF4D00)](https://github.com/Jorgut/framekit/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/Jorgut/framekit?style=flat-square&color=0A0A0A)](https://github.com/Jorgut/framekit/commits/main)
 [![Skills](https://img.shields.io/badge/skills-7-FF4D00?style=flat-square)](skills/video-router/SKILL.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-FF4D00?style=flat-square)](LICENSE)
 [![Engines](https://img.shields.io/badge/engines-HyperFrames%20%7C%20Remotion%20%7C%20PIL-0A0A0A?style=flat-square)](skills/code-video/SKILL.md)
-
-[中文](README.md)
 
 **Works with**
 
