@@ -1,6 +1,6 @@
 # 贡献指南
 
-Framekit 是 Archintera 的视频制作便携标准与技能包。贡献前先读 [`AGENTS.md`](AGENTS.md) 总则（确认门、证据纪律、外部技能审查）与根 [`SKILL.md`](SKILL.md) 总路由，口径与这两份文件一致，不另立一套。
+FrameKit 是 ARXINTERA 的视频制作便携标准与技能包。贡献前先读 [`AGENTS.md`](AGENTS.md) 总则（确认门、证据纪律、外部技能审查）与根 [`SKILL.md`](SKILL.md) 总路由，口径与这两份文件一致，不另立一套。
 
 ## 认领与开工
 
@@ -50,4 +50,4 @@ issue 可直接套用 `.github/ISSUE_TEMPLATE/skill-feedback.md` 模板。
 
 ## 授权
 
-提交贡献即默认同意以 [MIT 许可证](LICENSE) 授权你的贡献，与本仓许可证一致。Framekit / Archintera 名称与标识不随许可证授权。
+提交贡献即默认同意以 [MIT 许可证](LICENSE) 授权你的贡献，与本仓许可证一致。FrameKit / ARXINTERA 名称与标识不随许可证授权。

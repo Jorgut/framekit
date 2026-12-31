@@ -1,6 +1,6 @@
-# AGENTS.md — Framekit 总则
+# AGENTS.md — FrameKit 总则
 
-本文件是 Framekit 的单一事实源总则。任何 agent（Claude Code / Codex / Grok / ChatGPT 等）用本仓制作视频，先读本文件，再读根 `SKILL.md` 总路由，按 `skills/video-router/SKILL.md` 判轨后加载对应技能。各 agent 专属入口文件只做指针指向本文件，不另写一套规则，避免多处漂移。
+本文件是 FrameKit 的单一事实源总则。任何 agent（Claude Code / Codex / Grok / ChatGPT 等）用本仓制作视频，先读本文件，再读根 `SKILL.md` 总路由，按 `skills/video-router/SKILL.md` 判轨后加载对应技能。各 agent 专属入口文件只做指针指向本文件，不另写一套规则，避免多处漂移。
 
 ## 确认门（强制）
 
@@ -29,6 +29,8 @@
 - 升级外部依赖先看 diff、锁版本；版本漂移大的项目不跟随浮动版。
 
 ## 署名与原创纪律
+
+品牌英文名统一写作 `ARXINTERA`，中英并列时写作 `ARXINTERA · 界构`。设计工作室保留 `INF. STUDIO`，产品名使用 `FrameKit`。仓库路径与技能标识使用小写 `framekit`。
 
 - 转载/引用他人作品：先核准原作者再署名，带自己的判断句，不裸转发；不裁水印、不写成自己的。
 - 复刻他人视频只作结构学习，不发布冒充；风格参考取方向创新，不搬运镜头卡、提示词与素材原文。

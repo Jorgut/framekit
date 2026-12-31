@@ -44,6 +44,6 @@ FrameKit 帮助创作者和 AI 助手把一段创作需求整理成分镜、配�
 
 ## 作者与授权
 
-JORGUTYN / INF. STUDIO · Archintera
+JORGUTYN / INF. STUDIO · ARXINTERA
 
-代码与文档采用 [MIT 许可证](LICENSE)。FrameKit 和 Archintera 的名称与标识不在授权范围内。
+代码与文档采用 [MIT 许可证](LICENSE)。FrameKit 和 ARXINTERA 的名称与标识不在授权范围内。

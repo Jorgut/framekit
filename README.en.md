@@ -44,6 +44,6 @@ Keep original recordings, personal images and finished videos in your own projec
 
 ## Credits and license
 
-JORGUTYN / INF. STUDIO · Archintera
+JORGUTYN / INF. STUDIO · ARXINTERA
 
-The [MIT License](LICENSE) covers the code and documentation. The FrameKit and Archintera names and logos are excluded.
+The [MIT License](LICENSE) covers the code and documentation. The FrameKit and ARXINTERA names and logos are excluded.

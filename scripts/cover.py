@@ -25,7 +25,7 @@ def make(spec, ep, series, title_lines, hook, items, foot_l, foot_r, out):
     img = Image.new("RGB", (W,H), bg); d = ImageDraw.Draw(img)
     d.rectangle([0,0,W,14 if spec=="horizontal" else 12], fill=ORANGE)
     # header
-    d.text((M,M), "ARCHINTERA 界构实验室", font=F(W*0.028), fill=fg)
+    d.text((M,M), "ARXINTERA · 界构", font=F(W*0.028), fill=fg)
     f = F(W*0.028); d.text((W-M-d.textlength(ep,font=f), M), ep, font=f, fill=ORANGE)
     y = M + int(W*0.045); d.line([(M,y),(W-M,y)], fill=fg, width=3)
     # series + title
