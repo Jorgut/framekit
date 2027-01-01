@@ -46,6 +46,7 @@
 | 技能 | 入口 |
 |---|---|
 | video-router（判轨） | `skills/video-router/SKILL.md` |
+| film-direction（叙事、分工与制作预算） | [skills/film-direction/SKILL.md](skills/film-direction/SKILL.md) |
 | i2v-prompts（图生视频提示词） | `skills/i2v-prompts/SKILL.md` |
 | shot-qa（镜头 QA） | `skills/shot-qa/SKILL.md` |
 | code-video（代码视频） | `skills/code-video/SKILL.md` |

@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>面向 AI 助手的视频制作工具包</strong><br />
-  7 项制作技能 · 镜头卡模板 · 封面与字幕脚本
+  8 项制作技能 · 短片制作单与镜头卡 · 预算、封面与字幕脚本
 </p>
 
 <p align="center">
@@ -27,12 +27,28 @@ FrameKit 帮助创作者和 AI 助手把一段创作需求整理成分镜、配�
 | 任务 | 具体工作 |
 | --- | --- |
 | [制定方案](skills/video-router/SKILL.md) | 根据内容、素材和交付要求，为每个段落选择制作方式。 |
+| [导演与编剧](skills/film-direction/SKILL.md) | 用五个岗位梳理故事、表演、美术、摄影与技术执行，按九项要求复审。 |
 | [设计镜头](skills/i2v-prompts/SKILL.md) | 记录角色、场景、动作和镜头衔接，保持相邻镜头连贯。 |
 | [制作动画](skills/code-video/SKILL.md) | 用代码编排文字、图表和逐帧动画。 |
 | [安排配音](skills/voiceover/SKILL.md) | 按录音的实际时长调整镜头节奏，统一响度。 |
 | [编排字幕](skills/captions/SKILL.md) | 对齐语音与字幕，按画幅检查换行和安全区。 |
 | [检查成片](skills/shot-qa/SKILL.md) | 核对动作、声画同步和导出规格，标记需要修正的帧。 |
 | [准备交付](skills/cover-and-pack/SKILL.md) | 制作封面，整理标题、简介和投稿所需文件。 |
+
+## 四档制作预算
+
+> 用 FrameKit 专业制作档，给一部 90 秒短片安排最多 6 小时。先测试最难的动作，尽早交出内部全片预览。每轮问五个具体问题，按画面和声音修复，独立复验后再交付。
+
+从仓库根目录运行[预算脚本](scripts/film_plan.py)，只需 Python 3。选一档即可。
+
+```sh
+python3 scripts/film_plan.py --mode quick           # 快速样片，30 分钟
+python3 scripts/film_plan.py --mode standard        # 标准制作，2 小时
+python3 scripts/film_plan.py --mode professional --duration-seconds 90  # 专业制作，6 小时
+python3 scripts/film_plan.py --mode extended --hours 18  # 深度制作，12 至 24 小时，默认 12
+```
+
+已用时间通过 `--elapsed-minutes` 传入。将输出的阶段截止点和剩余分钟填入[制作单](templates/film-brief.md)。片长与制作预算独立。脚本只生成计划，不自动计时或渲染。内部目标 95/100，未核验项如实记录。
 
 ## 模板与脚本
 

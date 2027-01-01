@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>A video production toolkit for AI agents</strong><br />
-  7 production skills · A shot card template · Cover and caption scripts
+  8 production skills · Film brief and shot card · Budget, cover and caption scripts
 </p>
 
 <p align="center">
@@ -27,6 +27,7 @@ The agent reads the [collaboration rules](AGENTS.md) and [production guide](SKIL
 | Task | What the agent does |
 | --- | --- |
 | [Plan the video](skills/video-router/SKILL.md) | Choose a production method for each segment based on the brief, available assets and delivery requirements. |
+| [Direct a film](skills/film-direction/SKILL.md) | Coordinate direction, writing, art, cinematography and technical execution across nine production decisions. |
 | [Design shots](skills/i2v-prompts/SKILL.md) | Track characters, settings, actions and transitions to maintain continuity. |
 | [Animate with code](skills/code-video/SKILL.md) | Sequence typography, charts and frame-by-frame animation. |
 | [Time the voiceover](skills/voiceover/SKILL.md) | Match shot timing to the recorded narration and balance loudness. |
@@ -34,7 +35,22 @@ The agent reads the [collaboration rules](AGENTS.md) and [production guide](SKIL
 | [Review the cut](skills/shot-qa/SKILL.md) | Check motion, audio sync and export settings. Flag frames for revision. |
 | [Prepare delivery](skills/cover-and-pack/SKILL.md) | Create covers and assemble the title, description and submission files. |
 
-## Template and scripts
+## Four production budgets
+
+> Use FrameKit Professional for a 90-second short with a six-hour production cap. Test the hardest action first. Preview the full cut early. Ask five specific questions per review, revise against picture and sound, then arrange an independent screening.
+
+Choose one plan. Run the [planner](scripts/film_plan.py) from the repository root with Python 3.
+
+```sh
+python3 scripts/film_plan.py --mode quick           # Quick Preview, 30 minutes
+python3 scripts/film_plan.py --mode standard        # Standard, 2 hours
+python3 scripts/film_plan.py --mode professional --duration-seconds 90  # Professional, 6 hours
+python3 scripts/film_plan.py --mode extended --hours 18  # Extended, 12 to 24 hours, default 12
+```
+
+Pass time already spent with `--elapsed-minutes`. Record deadlines and remaining minutes in the [film brief](templates/film-brief.md). Film length and production time are independent. The script plans only. Timekeeping and rendering stay with the production team. Target 95/100 internally and log unverified items.
+
+## Templates and scripts
 
 - The [shot card template](templates/shot-card.md) records each shot’s purpose, asset versions, duration and transitions.
 - The [cover script](scripts/cover.py) generates covers at 1920 × 1080, 1080 × 1920 or 1080 × 1440.
