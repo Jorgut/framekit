@@ -8,6 +8,26 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Jorgut/framekit/stargazers"><img src="https://img.shields.io/github/stars/Jorgut/framekit?style=flat-square&amp;color=FF4D00" alt="GitHub stars" /></a>
+  <a href="https://github.com/Jorgut/framekit/commits/main/"><img src="https://img.shields.io/github/last-commit/Jorgut/framekit?style=flat-square&amp;color=0A0A0A" alt="最近提交" /></a>
+  <a href="#制作技能"><img src="https://img.shields.io/badge/skills-8-FF4D00?style=flat-square" alt="8 项制作技能" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FF4D00?style=flat-square" alt="MIT 许可证" /></a>
+</p>
+
+<p align="center">
+  <strong>AI Agent 兼容性</strong> · 需能读取项目中的 Markdown 文件<br />
+  <img src="https://img.shields.io/badge/Claude_Code-0A0A0A?style=flat-square&amp;logo=claude&amp;logoColor=white" alt="Claude Code" />
+  <img src="https://img.shields.io/badge/Codex-0A0A0A?style=flat-square&amp;logo=openai&amp;logoColor=white" alt="Codex" />
+  <img src="https://img.shields.io/badge/ChatGPT-0A0A0A?style=flat-square&amp;logo=openai&amp;logoColor=white" alt="ChatGPT" />
+  <img src="https://img.shields.io/badge/Grok-0A0A0A?style=flat-square&amp;logo=x&amp;logoColor=white" alt="Grok" />
+  <img src="https://img.shields.io/badge/Cursor-0A0A0A?style=flat-square&amp;logo=cursor&amp;logoColor=white" alt="Cursor" />
+  <img src="https://img.shields.io/badge/Gemini_CLI-0A0A0A?style=flat-square&amp;logo=googlegemini&amp;logoColor=white" alt="Gemini CLI" />
+  <img src="https://img.shields.io/badge/GitHub_Copilot-0A0A0A?style=flat-square&amp;logo=githubcopilot&amp;logoColor=white" alt="GitHub Copilot" />
+  <img src="https://img.shields.io/badge/Muse-0A0A0A?style=flat-square" alt="Muse" />
+  <img src="https://img.shields.io/badge/any_agent-FF4D00?style=flat-square" alt="其他可读取项目文档的 AI 助手" />
+</p>
+
+<p align="center">
   <a href="README.en.md">English</a> ·
   <a href="docs/brand/iris.html">Iris 互动版</a>（下载 HTML 后用浏览器打开）
 </p>
