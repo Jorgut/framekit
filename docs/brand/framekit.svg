@@ -2,10 +2,9 @@
   <title id="name">FrameKit · A3 Iris V08</title>
   <style>
     svg { color: #0a0a0a }
-    #paper { fill: #fff }
+
     @media (prefers-color-scheme: dark) {
       svg { color: #fafaf7 }
-      #paper { fill: #0d1117 }
     }
     /* The default geometry is the full lockup, also used with reduced motion. */
     @media (prefers-reduced-motion: no-preference) {
@@ -385,7 +384,7 @@
       100% { transform: rotate(12.5679deg); opacity: 0 }
     }
   </style>
-  <rect id="paper" width="840" height="310" rx="24" fill="#fff"/>
+
   <defs>
     <clipPath id="crop">
       <rect id="cut" y="-70" width="397" height="140"/>
